@@ -14,7 +14,7 @@ jobs:
 
     services:
       postgres:
-        image: timescale/timescaledb:latest-pg15@sha256:e791cd77cfa269f47e1903a9b5276858aee1b6c802ca85f68a879686148d47a9
+        image: timescale/timescaledb:latest-pg15@sha256:6343bdc87ca132c6b53acb26113a6bad1821d188fa39975a745f32ddd9757634
         env:
           POSTGRES_USER: griduser
           POSTGRES_PASSWORD: test_password
