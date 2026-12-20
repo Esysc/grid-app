@@ -3,7 +3,7 @@
 services:
   # TimescaleDB for time-series data
   timescaledb:
-    image: timescale/timescaledb:latest-pg15@sha256:e791cd77cfa269f47e1903a9b5276858aee1b6c802ca85f68a879686148d47a9
+    image: timescale/timescaledb:latest-pg15@sha256:6343bdc87ca132c6b53acb26113a6bad1821d188fa39975a745f32ddd9757634
     container_name: grid-timescaledb
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-griduser}
@@ -64,7 +64,7 @@ services:
 
   # pgAdmin for database management
   pgadmin:
-    image: dpage/pgadmin4:latest@sha256:50700ac17936d0227f9e3e4bb086a91efb67064debc4b4737c35545bf1564088
+    image: dpage/pgadmin4:latest@sha256:be5b963a2c81bef2aef121e88d0258842b9594f096d83eb95ab6b11f071e1077
     container_name: grid-pgadmin
     environment:
       PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-admin@grid-monitor.com}
@@ -81,7 +81,7 @@ services:
 
   # LocalStack for AWS services (S3, etc.)
   localstack:
-    image: localstack/localstack:latest@sha256:cf530d9fe4d3b88dcbea5556197ee99cea56e4571c1104d3322b8efbe4338231
+    image: localstack/localstack:latest@sha256:f059040ff2411b452c1970e7f2ec4cb6e790e3db1b983031f8776018d770042e
     container_name: grid-localstack
     environment:
       SERVICES: s3
@@ -108,7 +108,7 @@ services:
 
   # MQTT Broker for sensor simulation
   mqtt:
-    image: eclipse-mosquitto:2.0@sha256:077fe4ff4c49df1e860c98335c77dda08360629e0e2a718147027e4db3eace9d
+    image: eclipse-mosquitto:2.0@sha256:6a332cc7a8dbe011cbc076180cbb76b37c6f0f55809682ea08e7980ef0112ad9
     container_name: grid-mqtt
     ports:
       - "1883:1883"
