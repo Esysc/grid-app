@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom';
-import { expect, afterEach, vi } from 'vitest';
+import { afterEach, vi } from 'vitest';
 import { cleanup } from '@testing-library/react';
 
 // Cleanup after each test
@@ -8,7 +8,7 @@ afterEach(() => {
 });
 
 // Mock fetch globally
-global.fetch = vi.fn();
+vi.stubGlobal('fetch', vi.fn());
 
 // Mock localStorage
 const localStorageMock = {
@@ -17,14 +17,17 @@ const localStorageMock = {
   removeItem: vi.fn(),
   clear: vi.fn(),
 };
-global.localStorage = localStorageMock;
+vi.stubGlobal('localStorage', localStorageMock);
 
 // Mock EventSource
-global.EventSource = vi.fn(() => ({
-  addEventListener: vi.fn(),
-  removeEventListener: vi.fn(),
-  close: vi.fn(),
-}));
+vi.stubGlobal(
+  'EventSource',
+  vi.fn(() => ({
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    close: vi.fn(),
+  }))
+);
 
 // Provide a canvas getContext stub ONLY if not usable (e.g., when `canvas` isn't installed)
 if (typeof window !== 'undefined' && window.HTMLCanvasElement) {
