@@ -25,7 +25,7 @@ repos:
 
   # Python: Black code formatter
   - repo: https://github.com/psf/black
-    rev: 25.12.0
+    rev: 26.12.0
     hooks:
       - id: black
         language_version: python3
@@ -34,7 +34,7 @@ repos:
 
   # Python: isort import organizer
   - repo: https://github.com/pycqa/isort
-    rev: 7.0.0
+    rev: 10.0.0b4
     hooks:
       - id: isort
         files: ^backend/.*\.py$
@@ -50,7 +50,7 @@ repos:
 
   # Python: flake8 linter
   - repo: https://github.com/pycqa/flake8
-    rev: 7.3.0
+    rev: 7.5.0
     hooks:
       - id: flake8
         files: ^backend/.*\.py$
@@ -58,7 +58,7 @@ repos:
 
   # Python: pylint code analysis
   - repo: https://github.com/pycqa/pylint
-    rev: v4.0.4
+    rev: v4.2.1
     hooks:
       - id: pylint
         files: ^backend/.*\.py$
@@ -74,7 +74,7 @@ repos:
 
   # Python: mypy type checker
   - repo: https://github.com/pre-commit/mirrors-mypy
-    rev: v1.19.1
+    rev: v2.5.0
     hooks:
       - id: mypy
         files: ^backend/.*\.py$
@@ -85,7 +85,7 @@ repos:
 
   # Security: bandit security checks
   - repo: https://github.com/PyCQA/bandit
-    rev: 1.9.2
+    rev: 1.9.4
     hooks:
       - id: bandit
         files: ^backend/.*\.py$
@@ -93,21 +93,21 @@ repos:
 
   # Docker: hadolint Dockerfile linter
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.14.0
+    rev: v2.17.0
     hooks:
       - id: hadolint-docker
         files: Dockerfile
 
   # YAML: yamllint
   - repo: https://github.com/adrienverge/yamllint
-    rev: v1.37.1
+    rev: v1.38.0
     hooks:
       - id: yamllint
         args: ['-d', '{extends: default, rules: {line-length: {max: 120}}}']
 
   # Markdown: markdownlint
   - repo: https://github.com/igorshubovych/markdownlint-cli
-    rev: v0.47.0
+    rev: v0.50.1
     hooks:
       - id: markdownlint
         args: ['--fix', '--disable', 'MD013,MD040,MD032']
